@@ -1,12 +1,12 @@
-from flask import Flask, render_template, abort
+from flask import Flask, render_template, abort, request, redirect, url_for
 from db import (
     obtener_productos,
     buscar_producto_id,
     obtener_ultimo_precio,
     ver_historial,
     obtener_nombre,
+    agregar_producto,   # NUEVO: la función que ya escribimos para insertar productos
 )
-
 app = Flask(__name__)
 
 
@@ -74,6 +74,27 @@ def producto(producto_id):
         minimo=minimo,
         maximo=maximo,
     )
+
+# methods: esta dirección acepta GET (ver el formulario) y POST (enviarlo)
+@app.route("/agregar", methods=["GET", "POST"])
+def agregar():
+    # Si el usuario apretó "Guardar", el navegador manda un POST
+    if request.method == "POST":
+        # Leemos lo escrito en los campos. strip() borra espacios de más al principio y al final
+        nombre = request.form["nombre"].strip()
+        item_id = request.form["item_id"].strip().upper()  # upper() lo pasa a mayúsculas
+
+        # Solo guardamos si los dos campos tienen algo escrito
+        if nombre and item_id:
+            agregar_producto(nombre, item_id)
+            # Volvemos a la lista de productos
+            return redirect(url_for("inicio"))
+
+        # Si faltó algún dato, mostramos el formulario de nuevo con un aviso
+        return render_template("agregar.html", error="Completá los dos campos.")
+
+    # Si es un GET, mostramos el formulario vacío
+    return render_template("agregar.html", error=None)
 
 
 if __name__ == "__main__":

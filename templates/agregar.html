@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block titulo %}Agregar producto - Tracker de Precios{% endblock %}
+
+{% block contenido %}
+<a href="/" class="volver">← Volver</a>
+<h1>Agregar producto</h1>
+<p class="subtitulo">Cargá un producto para empezar a seguir su precio</p>
+
+<!-- method="post": al enviar, el navegador manda los datos con POST a esta misma dirección -->
+<form method="post" class="tarjeta formulario">
+
+    <!-- Si la ruta mandó un error, se muestra acá -->
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <label for="nombre">Nombre del producto</label>
+    <!-- name="nombre" es lo que lee request.form["nombre"] en app.py -->
+    <input type="text" id="nombre" name="nombre" placeholder="Ej: Teclado mecánico" required>
+
+    <label for="item_id">Código de Mercado Libre</label>
+    <input type="text" id="item_id" name="item_id" placeholder="Ej: MLA123456789" required>
+
+    <button type="submit">Guardar producto</button>
+</form>
+{% endblock %}
