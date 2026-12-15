@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ nombre }} - Tracker de Precios</title>
+
+    <!-- Cargamos Chart.js desde internet, con la versión fija -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <a href="/">← Volver</a>
+    <h1>{{ nombre }}</h1>
+
+    <!-- Acá se dibuja el gráfico -->
+    <canvas id="grafico" width="800" height="400"></canvas>
+
+    <script>
+        // tojson convierte las listas de Python a un formato que JavaScript entiende
+        const fechas = {{ fechas | tojson }};
+        const precios = {{ precios | tojson }};
+
+        new Chart(document.getElementById("grafico"), {
+            type: "line",
+            data: {
+                labels: fechas,
+                datasets: [{
+                    label: "Precio ($)",
+                    data: precios,
+                    tension: 0.2
+                }]
+            }
+        });
+    </script>
+</body>
+</html>

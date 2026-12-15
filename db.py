@@ -175,6 +175,22 @@ def obtener_productos():
     conexion.close()
     return productos
 
+def obtener_nombre(producto_id):
+    conexion = sqlite3.connect(NOMBRE_DB)
+    cursor = conexion.cursor()
+
+    # Buscamos solo el nombre del producto que tiene ese id
+    cursor.execute("SELECT nombre FROM productos WHERE id = ?", (producto_id,))
+
+    fila = cursor.fetchone()
+    conexion.close()
+
+    # Si no existe ese id, devolvemos None
+    if fila is None:
+        return None
+
+    return fila[0]
+
 if __name__ == "__main__":
     crear_tablas()
     agregar_producto("Teclado mecánico de prueba", "MLA000000001")
