@@ -1,27 +1,31 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Tracker de Precios</title>
-</head>
-<body>
-    <h1>Tracker de Precios</h1>
+<!-- Esta página hereda la estructura de base.html -->
+{% extends "base.html" %}
 
-    <table border="1" cellpadding="8">
-        <tr>
-            <th>Producto</th>
-            <th>Código</th>
-            <th>Último precio</th>
-        </tr>
+{% block titulo %}Tus productos - Tracker de Precios{% endblock %}
 
-        <!-- Por cada producto de la lista, se genera una fila -->
-        {% for p in productos %}
-        <tr>
-            <td><a href="/producto/{{ p.id }}">{{ p.nombre }}</a></td>
-            <td>{{ p.item_id }}</td>
-            <td>{{ p.precio }}</td>
-        </tr>
-        {% endfor %}
+<!-- Todo lo que va acá se inserta en el hueco "contenido" de la base -->
+{% block contenido %}
+<h1>Tus productos</h1>
+<p class="subtitulo">Seguimiento de precios en un solo lugar</p>
+
+<div class="tarjeta">
+    <table>
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Código</th>
+                <th>Último precio</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in productos %}
+            <tr>
+                <td><a href="/producto/{{ p.id }}">{{ p.nombre }}</a></td>
+                <td class="codigo">{{ p.item_id }}</td>
+                <td class="precio">{{ p.precio }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
     </table>
-</body>
-</html>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Hace que la página se adapte bien al celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- block: hueco que cada página puede rellenar con su propio título -->
+    <title>{% block titulo %}Tracker de Precios{% endblock %}</title>
+
+    <!-- url_for arma la dirección correcta del archivo dentro de static -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Hueco extra para scripts que solo necesite alguna página (lo usa el gráfico) -->
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header class="barra">
+        <a href="/" class="logo">Tracker de Precios</a>
+    </header>
+
+    <main class="contenedor">
+        <!-- Acá cada página mete su contenido -->
+        {% block contenido %}{% endblock %}
+    </main>
+</body>
+</html>

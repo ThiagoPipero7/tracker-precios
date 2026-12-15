@@ -1,35 +1,66 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ nombre }} - Tracker de Precios</title>
+{% extends "base.html" %}
 
-    <!-- Cargamos Chart.js desde internet, con la versión fija -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-</head>
-<body>
-    <a href="/">← Volver</a>
-    <h1>{{ nombre }}</h1>
+{% block titulo %}{{ nombre }} - Tracker de Precios{% endblock %}
 
-    <!-- Acá se dibuja el gráfico -->
-    <canvas id="grafico" width="800" height="400"></canvas>
+<!-- Este bloque va en el <head> de la base: acá cargamos Chart.js -->
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+{% endblock %}
 
-    <script>
-        // tojson convierte las listas de Python a un formato que JavaScript entiende
-        const fechas = {{ fechas | tojson }};
-        const precios = {{ precios | tojson }};
+{% block contenido %}
+<a href="/" class="volver">← Volver</a>
+<h1>{{ nombre }}</h1>
+<p class="subtitulo">Historial de precios</p>
 
-        new Chart(document.getElementById("grafico"), {
-            type: "line",
-            data: {
-                labels: fechas,
-                datasets: [{
-                    label: "Precio ($)",
-                    data: precios,
-                    tension: 0.2
-                }]
-            }
-        });
-    </script>
-</body>
-</html>
+<!-- Tres tarjetas de resumen -->
+<div class="resumen">
+    <div class="dato">
+        <div class="dato-etiqueta">Precio actual</div>
+        <div class="dato-valor precio">{{ actual }}</div>
+    </div>
+    <div class="dato">
+        <div class="dato-etiqueta">Mínimo</div>
+        <div class="dato-valor" style="color: var(--verde)">{{ minimo }}</div>
+    </div>
+    <div class="dato">
+        <div class="dato-etiqueta">Máximo</div>
+        <div class="dato-valor">{{ maximo }}</div>
+    </div>
+</div>
+
+<div class="tarjeta grafico-caja">
+    <canvas id="grafico"></canvas>
+</div>
+
+<script>
+    // tojson convierte las listas de Python a un formato que JavaScript entiende
+    const fechas = {{ fechas | tojson }};
+    const precios = {{ precios | tojson }};
+
+    // Colores generales del gráfico, para que combinen con el tema oscuro
+    Chart.defaults.color = "#94a3b8";        // texto de los ejes
+    Chart.defaults.borderColor = "#334155";  // líneas de la grilla
+
+    new Chart(document.getElementById("grafico"), {
+        type: "line",
+        data: {
+            labels: fechas,
+            datasets: [{
+                label: "Precio ($)",
+                data: precios,
+                borderColor: "#34d399",                      // línea verde
+                backgroundColor: "rgba(52, 211, 153, 0.15)", // relleno verde transparente
+                fill: true,                                  // pinta el área bajo la línea
+                tension: 0.3,
+                pointBackgroundColor: "#facc15",             // puntos amarillos
+                pointRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            // Deja que el gráfico use la altura de su caja (400px) en vez de una proporción fija
+            maintainAspectRatio: false
+        }
+    });
+</script>
+{% endblock %}

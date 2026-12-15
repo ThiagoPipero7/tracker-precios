@@ -1,0 +1,157 @@
+/* Variables: definimos los colores una sola vez y los reutilizamos abajo */
+:root {
+    --fondo: #0f172a;
+    --tarjeta: #1e293b;
+    --borde: #334155;
+    --texto: #e2e8f0;
+    --texto-suave: #94a3b8;
+    --verde: #34d399;
+    --amarillo: #facc15;
+}
+
+/* Reseteo: quita los márgenes por defecto del navegador */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Estilo general de toda la página */
+body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+/* Barra superior */
+.barra {
+    background: var(--tarjeta);
+    border-bottom: 1px solid var(--borde);
+    padding: 1rem 1.5rem;
+}
+
+.logo {
+    color: var(--verde);
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+}
+
+/* Contenedor central: limita el ancho y deja aire a los costados */
+.contenedor {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+}
+
+.subtitulo {
+    color: var(--texto-suave);
+    margin-bottom: 1.5rem;
+}
+
+/* Tarjeta: caja con fondo más claro y bordes redondeados */
+.tarjeta {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--borde);
+}
+
+td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--borde);
+}
+
+/* La última fila no necesita línea de abajo */
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* Al pasar el mouse por una fila, se resalta */
+tbody tr:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+a {
+    color: var(--verde);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.codigo {
+    color: var(--texto-suave);
+    font-family: Consolas, monospace;
+    font-size: 0.9rem;
+}
+
+.precio {
+    color: var(--amarillo);
+    font-weight: 600;
+}
+
+/* Link "Volver" */
+.volver {
+    display: inline-block;
+    margin-bottom: 1rem;
+    color: var(--texto-suave);
+}
+
+/* Fila con los tres datos de resumen: 3 columnas iguales */
+.resumen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.dato {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+}
+
+.dato-etiqueta {
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.dato-valor {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 0.25rem;
+}
+
+/* Caja del gráfico: necesita una altura fija para que Chart.js sepa cuánto ocupar */
+.grafico-caja {
+    position: relative;
+    height: 400px;
+    padding: 1rem;
+}
