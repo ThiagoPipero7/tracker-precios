@@ -56,10 +56,37 @@
                 pointRadius: 4
             }]
         },
-        options: {
+                options: {
             responsive: true,
-            // Deja que el gráfico use la altura de su caja (400px) en vez de una proporción fija
-            maintainAspectRatio: false
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    ticks: {
+                        // toLocaleString("es-AR") escribe 46000 como "46.000"
+                        callback: (valor) => "$" + valor.toLocaleString("es-AR")
+                    }
+                },
+                x: {
+                    ticks: {
+                        // Mostramos solo "14/12 19:34" en vez de "2026-12-14 19:34:41"
+                        callback: function (valor) {
+                            const texto = this.getLabelForValue(valor);  // "2026-12-14 19:34:41"
+                            const dia = texto.slice(8, 10);              // "14"
+                            const mes = texto.slice(5, 7);               // "12"
+                            const hora = texto.slice(11, 16);            // "19:34"
+                            return dia + "/" + mes + " " + hora;
+                        }
+                    }
+                }
+            },
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        // Al pasar el mouse por un punto, el precio también sale formateado
+                        label: (item) => "$" + item.parsed.y.toLocaleString("es-AR")
+                    }
+                }
+            }
         }
     });
 </script>
